@@ -33,6 +33,8 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
+          # New runner images may omit older patch releases pinned locally.
+          ruby-version: '3.4'
           bundler-cache: true
       - name: Build blog
         env:
