@@ -35,8 +35,9 @@ do not protect files in a public repository.
 
 ## Publishing
 
-Set the repository's Pages source to GitHub Actions. Run **Publish blog** manually
-from `main` when ready to publish. The workflow does not run on push.
+Set the repository's Pages source to GitHub Actions. **Publish blog** runs automatically
+on pushes to `main` unless all changes are limited to `README.md`, `AGENTS.md`,
+`LICENSE.chirpy` and `.gitignore`. You can also run it manually from `main`.
 
 [giscus](https://giscus.app/) uses the Blog Comments category in GitHub Discussions.
 Posts default to comments and reactions enabled. Set `comments: false` in a post’s

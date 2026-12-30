@@ -1,5 +1,12 @@
 name: Publish blog
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md
+      - AGENTS.md
+      - LICENSE.chirpy
+      - .gitignore
   workflow_dispatch:
 
 permissions:
