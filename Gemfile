@@ -1,0 +1,4 @@
+source "https://rubygems.org"
+
+gem "jekyll-theme-chirpy", "~> 7.6"
+gem "bigdecimal" # Required by Liquid on Ruby 3.4

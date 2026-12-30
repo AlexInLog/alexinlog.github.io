@@ -1,0 +1,22 @@
+{% if page.layout == 'post' %}
+  <link rel="stylesheet" href="{{ '/assets/prism/code.css' | relative_url }}">
+  <script defer data-manual src="{{ '/assets/prism/cpp.js' | relative_url }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.Prism) return;
+
+      function highlight(selector, grammar, language) {
+        document.querySelectorAll(selector).forEach(node => {
+          node.innerHTML = Prism.highlight(node.textContent, grammar, language);
+        });
+      }
+
+      highlight('article .language-cpp .rouge-code pre', Prism.languages.cpp, 'cpp');
+      highlight('article :is(.language-text, .language-plaintext) .rouge-code pre',
+                { operator: /[─-╿←-⇿▶▲▼◀]+/ }, 'text');
+      {% if page.code_lang == 'cpp' %}
+        highlight('article :is(p, li, td) > code.language-plaintext', Prism.languages.cpp, 'cpp');
+      {% endif %}
+    });
+  </script>
+{% endif %}

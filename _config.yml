@@ -1,0 +1,110 @@
+theme: jekyll-theme-chirpy
+lang: en
+title: AlexInLog
+tagline: Building things to understand how they work.
+description: Articles on C++, asynchronous runtimes and backend engineering.
+url: https://alexinlog.github.io
+baseurl: ""
+avatar: /assets/avatar.png
+
+github:
+  username: AlexInLog
+social:
+  name: AlexInLog
+  links:
+    - https://github.com/AlexInLog
+
+toc: true
+comments:
+  provider: giscus
+  giscus:
+    repo: AlexInLog/alexinlog.github.io
+    repo_id: R_kgDOWoG0mQ
+    category: Blog Comments
+    category_id: DIC_kwDOWoG0mc4DOyDS
+    mapping: pathname
+    strict: "1"
+    reactions_enabled: "1"
+    emit_metadata: "1"
+    input_position: top
+    theme: preferred_color_scheme
+    lang: ru
+
+assets:
+  self_host:
+    enabled: true
+
+pwa:
+  enabled: false
+  cache:
+    enabled: false
+
+paginate: 10
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: true
+      toc: true
+      permalink: /posts/:title/
+  - scope:
+      path: _drafts
+    values:
+      comments: false
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+
+sass:
+  style: compressed
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+
+exclude:
+  - assets/lib/update.sh
+  - assets/lib/README.md
+  - assets/lib/package.json
+  - AGENTS.md
+  - LICENSE.chirpy
+  - vendor
+  - "*.gem"
+  - "*.gemspec"
+  - README.md
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/

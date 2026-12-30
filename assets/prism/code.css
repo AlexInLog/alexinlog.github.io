@@ -1,0 +1,45 @@
+article {
+  --paper: #f6f5f1;
+  --ink: #353532;
+  --keyword: #853693;
+  --function: #a84000;
+  --operator: #006c71;
+  --string: #426922;
+}
+
+html[data-bs-theme="dark"] article {
+  --paper: #302f2b;
+  --ink: #e4e1db;
+  --keyword: #dfa8e7;
+  --function: #ffa149;
+  --operator: #70dacf;
+  --string: #9acb74;
+}
+
+article div.highlighter-rouge {
+  --highlight-bg-color: var(--paper);
+  --highlighter-rouge-color: var(--ink);
+  background: var(--paper);
+}
+
+article div.highlighter-rouge :is(.highlight, .code-header, pre),
+article code.language-plaintext {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Keep Rouge's line number table on the same background as the code. */
+article div.highlighter-rouge :is(.highlight, code, table, tbody, tr, td, pre) {
+  background: var(--paper) !important;
+  box-shadow: none;
+}
+
+article div.highlighter-rouge pre {
+  font-size: .94rem;
+  line-height: 1.55;
+}
+
+article .token:is(.keyword, .class-name) { color: var(--keyword); }
+article .token:is(.function, .number, .boolean) { color: var(--function); }
+article .token:is(.operator, .punctuation) { color: var(--operator); }
+article .token:is(.comment, .string) { color: var(--string); }

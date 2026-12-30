@@ -1,0 +1,13 @@
+{% comment %}Chirpy loads comment scripts at the end of body. Keep the widget in the post column.{% endcomment %}
+<script>
+  (() => {
+    const widget = document.createElement('script');
+    widget.src = 'https://giscus.app/client.js';
+    widget.crossOrigin = 'anonymous';
+    widget.async = true;
+    {% for setting in site.comments.giscus %}
+      widget.setAttribute('data-{{ setting[0] | replace: "_", "-" }}', {{ setting[1] | jsonify }});
+    {% endfor %}
+    document.querySelector('#tail-wrapper footer').before(widget);
+  })();
+</script>
